@@ -1,38 +1,34 @@
 package Entities;
 
+@lombok.Getter(value = lombok.AccessLevel.PUBLIC)
+@lombok.Setter(value = lombok.AccessLevel.PUBLIC)
+@lombok.ToString(of = {"BEER", "BARBECUE", "SOFTDRINK"})
+@lombok.RequiredArgsConstructor(access = lombok.AccessLevel.PUBLIC)
 public class Bill {
-    public static int beer = 5;
-    public static int barbecue = 7;
-    public static int softDrink = 3;
+    private final int BEER;
+    private final int BARBECUE;
+    private final int SOFTDRINK;
 
+    private int beerQty;
+    private int barbecueQty;
+    private int softDrinkQty;
+    private char sexo;
 
-    public static int beerQty;
-    public static int barbecueQty;
-    public static int softDrinkQty;
-    public static char sexo;
-
-    public static double feeding() {
-        return beer * beerQty + barbecue * barbecueQty + softDrink * softDrinkQty;
-
+    public double feeding() {
+        return (BEER * beerQty) + (BARBECUE * barbecueQty) + (SOFTDRINK * softDrinkQty);
     }
 
-    public static double cover() {
-        if (feeding() < 30) {
-            return 4.0;
-        } else {
-            return 0.0;
-        }
+    public double cover() {
+        if (feeding() >= 30) return 0.0;
+
+        return 4.0;
     }
 
-    public static double ticket() {
-        if (sexo == 'F') {
-            return 8.0;
-        } else {
-            return 10.0;
-        }
+    public double ticket() {
+        return sexo == 'F' ? 8.0 : 10.0;
     }
 
-    public static double total() {
+    public double total() {
         return feeding() + cover() + ticket();
     }
 
