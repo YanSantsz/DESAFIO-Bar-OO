@@ -1,45 +1,57 @@
 package Application;
 
 import Entities.Bill;
+import org.jetbrains.annotations.NotNull;
 
+import java.util.InputMismatchException;
 import java.util.Locale;
 import java.util.Scanner;
 
 public class Program {
     public static void main(String[] args) {
-        Locale.setDefault(Locale.US);
-        Scanner sc = new Scanner(System.in);
+        Locale.setDefault(Locale.ROOT);
+        Bill bill = new Bill(5, 7, 3);
 
-        System.out.print("Sexo (M/F): ");
-        Bill.sexo = Character.toUpperCase(sc.nextLine().charAt(0));
+        menu(bill);
+    }
 
-        while (Bill.sexo != 'F' && Bill.sexo != 'M') {
-            System.out.print("Entrada inválida. Digite apenas M ou F: ");
-            Bill.sexo = Character.toUpperCase(sc.nextLine().charAt(0));
+    static void menu(@NotNull Bill bill) {
+
+        try (Scanner in = new Scanner(System.in)) {
+        
+            do {
+                System.out.print("Digite (M/F) para seu sexo: ");
+                bill.setSexo(Character.toUpperCase(in.nextLine().charAt(0)));
+
+            } while (bill.getSexo() != 'F' && bill.getSexo() != 'M');
+
+
+            System.out.print("Quantidade de cerveja: ");
+            bill.setBeerQty(in.nextInt());
+
+            System.out.print("Quantidade de refrigerantes: ");
+            bill.setSoftDrinkQty(in.nextInt());
+
+            System.out.print("Quantidade de espetinhos: ");
+            bill.setBarbecueQty(in.nextInt());
+
+            in.nextLine(); //clear buffer scanner
+        } catch (InputMismatchException e) {
+            System.err.println("Error: " + e.getMessage());
         }
-        System.out.print("Quantidade de cerveja: ");
-        Bill.beerQty = sc.nextInt();
-
-        System.out.print("Quantidade de refrigerantes: ");
-        Bill.softDrinkQty = sc.nextInt();
-
-        System.out.print("Quantidade de espetinhos: ");
-        Bill.barbecueQty = sc.nextInt();
 
         System.out.println();
 
         System.out.println("RELATÓRIO:");
-        System.out.printf("Consumo: R$ %.2f%n", Bill.feeding());
-        if (Bill.cover() == 0.0) {
-            System.out.println("Couvert: Isento de Couvert");
-        } else {
-            System.out.printf("Couvert: R$ %.2f%n", Bill.cover());
-        }
-        System.out.printf("Ingresso: R$ %.2f%n", Bill.ticket());
-        System.out.println();
-        System.out.printf("Valor a pagar: R$ %.2f%n", Bill.total());
+        System.out.printf("Consumo: R$ %.2f%n", bill.feeding());
 
+        String result = bill.cover() == 0.0 ?
+                "Couvert: Isento de Couvert" :
+                String.format("Couvert: %.2f", bill.cover());
 
-        sc.close();
+        System.out.println(result);
+
+        System.out.printf("Ingresso: R$ %.2f%n%n", bill.ticket());
+        System.out.printf("Valor a pagar: R$ %.2f%n", bill.total());
     }
 }
